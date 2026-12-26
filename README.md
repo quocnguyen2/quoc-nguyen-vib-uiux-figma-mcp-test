@@ -112,8 +112,6 @@ Chạy riêng một màn hình: `npm run test:form`, `test:otp`, `test:success`,
 1. Công cụ `use_figma` của Figma MCP đọc bản vẽ: vị trí, kích thước, chữ, font, màu của từng thành phần. Kết quả lưu vào `design/`. Bước này chỉ làm một lần.
 2. Khi chạy test, Playwright mở web thật, đo đúng các thành phần đó rồi so với `design/`.
 
-Riêng OTP và popup được đo từ ảnh chụp bản vẽ trên web Figma, vì gói Figma miễn phí đã hết lượt gọi MCP. File `.mcp.json` chỉ dùng khi cần lấy lại số liệu.
-
 ## Vì sao phải chạy headed
 
 Test **không chạy được ở chế độ headless**, vì web VIB chặn trình duyệt headless ngay từ lúc mở trang. Kết quả thử cùng một máy, cùng một bản Chrome, ngày 26/12/2026:
