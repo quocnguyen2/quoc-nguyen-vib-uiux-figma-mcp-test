@@ -117,7 +117,8 @@ export async function guard(page: Page): Promise<string[]> {
 export async function open(page: Page, url: string) {
   const res = await page.goto(url, { waitUntil: 'load' });
   expect(res?.status(), `${url} phải mở được. 403 nghĩa là web đang chặn trình duyệt này.`).toBeLessThan(400);
-  await expect(page.locator('#title-finish').first(), 'Trang phải hiện đúng màn hình, không phải trang 404').toBeVisible();
+  // Chữ tiêu đề do JavaScript của web điền sau khi tải trang, mạng chậm có thể mất hơn 5 giây.
+  await expect(page.locator('#title-finish').first(), 'Trang phải hiện đúng màn hình, không phải trang 404').toBeVisible({ timeout: 30_000 });
   await page.evaluate(() => document.fonts.ready);
   const reject = page.locator('.vib-cb__btn--reject');
   const hasBanner = await reject.waitFor({ timeout: 5000 }).then(() => true, () => false);
