@@ -21,6 +21,9 @@ export const BOTH = ['desktop', 'mobile'] as const;
 /** Tên attachment bắt đầu bằng gạch dưới thì report Playwright không hiện, chỉ customer-report.ts đọc. */
 export const FINDINGS = '_khac-biet';
 
+/** Không dùng dấu chấm: Playwright coi phần sau dấu chấm là đuôi file, và `npm run report` không mở được đuôi có dấu tiếng Việt. */
+const imageName = (n: number, name: string) => `Ảnh ${n}: ${name.replaceAll('.', '')}`;
+
 export const NONE = 'không có';
 export const listOrNone = (list: string[]) => list.join(', ') || NONE;
 
@@ -39,7 +42,7 @@ export function checks(screen: Screen, viewport: Viewport) {
     skipIfHidden(screen, viewport, file);
     const { problems, shot, skip } = outcomeOf(viewport, key, file);
     test.skip(!!skip, skip);
-    const image = 'Ảnh 1. Web lúc thao tác';
+    const image = imageName(1, 'Web lúc thao tác');
     if (shot) await info.attach(image, { path: shot, contentType: 'image/png' });
     if (!problems.length) return;
     const diffs = problems.map((p): Diff => {
@@ -55,7 +58,7 @@ export function checks(screen: Screen, viewport: Viewport) {
     const web = actual(loadCapture(screen, viewport));
     if (web === expected) return;
     const shown = elementsOf(screen, viewport).filter((x) => keys.includes(x.key));
-    const image = shown.length ? `Ảnh 1. ${shown[0].name}` : 'Ảnh 1. Toàn trang web';
+    const image = imageName(1, shown.length ? shown[0].name : 'Toàn trang web');
     const area = (side: 0 | 1) => union(shown.map((e) => boxesOf(screen, viewport, e)[side]).filter((b) => !!b));
     const body = shown.length ? await sideBySide(screen, viewport, `${shown[0].name} (${where.state}, ${viewport})`, area(0), area(1)) : fs.readFileSync(path.join(CAPTURE_DIR, `${screen}-${viewport}.png`));
     await info.attach(image, { body, contentType: 'image/png' });
@@ -90,7 +93,7 @@ async function fail(info: TestInfo, findings: Finding[]): Promise<never> {
       `   Thiết kế: ${d.figma}`,
       `   Web:      ${d.web}`,
       ...(f.note ? [`   Ghi chú:  ${f.note}`] : []),
-      ...(f.image ? [`   Xem:      ${f.image.split('.')[0]}`] : []),
+      ...(f.image ? [`   Xem:      ${f.image.split(':')[0]}`] : []),
     ].join('\n')),
   ].join('\n\n');
   const error = new Error(message);
@@ -122,7 +125,7 @@ async function compareScreen(info: TestInfo, screen: Screen, viewport: Viewport,
     const points = found.reduce((n, f) => n + f.diffs.length, 0);
     await test.step(`${name}: ${points ? `${points} điểm khác` : 'giống thiết kế'}`, async () => {
       for (const { e, diffs } of found) {
-        const image = `Ảnh ${findings.length + 1}. ${e.name}`;
+        const image = imageName(findings.length + 1, e.name);
         const rulers = { above: diffs.find((d) => d.reach)?.reach, left: diffs.some((d) => d.property === LEFT_GAP) };
         const png = await sideBySide(screen, viewport, `${e.name} (${STATES[screen]}, ${viewport})`, ...(await evidenceBoxes(screen, viewport, e)), rulers);
         await info.attach(image, { body: png, contentType: 'image/png' });
@@ -166,7 +169,7 @@ async function compareOrder(info: TestInfo, screen: Screen, viewport: Viewport, 
   const figma = read(figmaBox), web = read(webBox);
   const moved = elements.filter((e) => figma.indexOf(e) !== web.indexOf(e));
   if (!moved.length) return;
-  const image = 'Ảnh 1. Các phần tử sai thứ tự';
+  const image = imageName(1, 'Các phần tử sai thứ tự');
   await info.attach(image, { body: await sideBySide(screen, viewport, `Thứ tự (${STATES[screen]}, ${viewport})`, union(moved.map(figmaBox)), union(moved.map(webBox))), contentType: 'image/png' });
   const names = (list: Element[]) => list.filter((e) => moved.includes(e)).map((e) => e.name).join(' rồi ');
   await fail(info, [{ element: title, state: STATES[screen], viewport, image, diffs: [{ category: 'LAYOUT', property: 'Thứ tự', figma: names(figma), web: names(web) }] }]);
