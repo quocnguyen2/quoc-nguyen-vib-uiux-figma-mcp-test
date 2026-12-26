@@ -1,7 +1,13 @@
 name: Test UI/UX
 
 # Chỉ chạy khi bấm tay, để không tải web thật của VIB mỗi lần push.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      cap_nhat_design:
+        description: Lấy lại thiết kế từ Figma trước khi test (cần FIGMA_TOKEN trong environment figma)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -11,6 +17,8 @@ jobs:
     # Windows có sẵn màn hình và Chrome, kết quả giống máy cá nhân. Trên Linux (màn hình ảo) phép đo hover bị sai.
     runs-on: windows-latest
     timeout-minutes: 20
+    # Chỉ gắn environment khi cần token.
+    environment: ${{ inputs.cap_nhat_design && 'figma' || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -18,6 +26,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Lấy lại thiết kế từ Figma
+        if: inputs.cap_nhat_design
+        run: npm run design:update
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
       - run: npm test
       - name: Lưu báo cáo
         if: always()
@@ -27,3 +40,4 @@ jobs:
           path: |
             reports/
             playwright-report/
+            design/

@@ -3,6 +3,12 @@
     "figma": {
       "type": "http",
       "url": "https://mcp.figma.com/mcp"
+    },
+    "figma-token": {
+      "command": "node",
+      "args": [
+        "scripts/figma-mcp-server.mjs"
+      ]
     }
   }
 }

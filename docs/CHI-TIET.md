@@ -63,7 +63,7 @@ Khoảng cách dọc tính từ phần tử ngay phía trên, nên một chỗ l
 ```mermaid
 flowchart TD
   subgraph A[Chuẩn bị, chỉ làm một lần]
-    F[File Figma] -->|MCP: use_figma, get_screenshot| D[(design/raw và design/images)]
+    F[File Figma] -->|MCP server, access token| D[(design/raw và design/images)]
   end
   subgraph B[Mỗi lần chạy npm test]
     W[Web thật vib.com.vn] -->|0-do-tren-web.setup.ts: mở Chrome, thao tác, đo, chụp| C[(captures/)]
@@ -73,48 +73,46 @@ flowchart TD
   end
 ```
 
-1. **Lấy thiết kế:** đọc bản vẽ qua Figma MCP, lưu thành file trong `design/`. Đây là expected result.
+1. **Lấy thiết kế:** `npm run design:update` đọc bản vẽ qua MCP, lưu thành file trong `design/`. Đây là expected result.
 2. **Đo web:** file `0-do-tren-web.setup.ts` của từng màn hình mở Chrome, đưa trang về đúng trạng thái (trống, báo lỗi, điền đủ...), đo từng phần tử rồi lưu vào `captures/`. Đây là actual result.
 3. **So sánh:** các file spec đọc hai bộ số liệu đó, không mở lại trang. Vì vậy bước này chạy nhanh và mọi test cùng dựa trên một lần đo.
 4. **Báo cáo:** chỗ nào lệch thì cắt ảnh Figma và ảnh web cùng vùng, ghép cạnh nhau rồi đưa vào báo cáo.
 
 Lúc chạy test không có lần gọi nào tới Figma. Nhờ vậy người chạy không cần token, kết quả không phụ thuộc giới hạn lượt gọi của Figma, và thiết kế không đổi giữa hai lần chạy.
 
-## Gọi Figma qua cổng MCP
+## Gọi Figma API bằng access token
 
-MCP (Model Context Protocol) là chuẩn để một ứng dụng AI gọi công cụ của bên ngoài. Figma mở sẵn một máy chủ MCP, khai báo trong `.mcp.json`:
-
-```json
-{ "mcpServers": { "figma": { "type": "http", "url": "https://mcp.figma.com/mcp" } } }
-```
-
-Bộ test này không tự gọi MCP bằng code. Các lệnh gọi do một ứng dụng có hỗ trợ MCP thực hiện, sau khi đăng nhập tài khoản Figma trên trình duyệt (OAuth), nên không có token nào trong repo.
+MCP (Model Context Protocol) là chuẩn để một chương trình gọi công cụ của chương trình khác. Lệnh `npm run design:update` lấy thiết kế qua MCP, dùng access token để gọi Figma API:
 
 ```mermaid
 sequenceDiagram
-  participant U as Ứng dụng hỗ trợ MCP
-  participant M as mcp.figma.com
-  participant F as File Figma
-  U->>M: Đăng nhập OAuth
-  U->>M: create_session(fileKey)
-  M-->>U: sessionId
-  U->>M: get_metadata(nodeId trang Workplace)
-  M-->>U: Cây node: id, tên, vị trí các màn hình
-  U->>M: use_figma(script chỉ đọc)
-  M->>F: Chạy script bằng Figma Plugin API
-  F-->>U: JSON số liệu, lưu vào design/raw/
-  U->>M: get_screenshot(nodeId từng màn hình)
-  M-->>U: Link ảnh PNG, tải về design/images/
+  participant C as MCP client<br/>scripts/cap-nhat-design.mjs
+  participant S as MCP server<br/>scripts/figma-mcp-server.mjs
+  participant F as api.figma.com
+  C->>S: Khởi động, kết nối qua stdio
+  C->>S: get_nodes(fileKey, nodeIds)
+  S->>F: GET /v1/files/:key/nodes, header X-Figma-Token
+  F-->>S: Số liệu mọi màn hình
+  S-->>C: JSON
+  C->>S: get_images(fileKey, nodeIds)
+  S->>F: GET /v1/images/:key, header X-Figma-Token
+  F-->>S: Link ảnh PNG
+  S-->>C: JSON
+  C->>C: Đổi cấu trúc, tải ảnh, ghi vào design/
 ```
 
-| Công cụ | Tham số chính | Dùng để |
+| Công cụ MCP | Tham số | Trả về |
 |---|---|---|
-| `create_session` | `fileKey` | Mở phiên làm việc với file |
-| `get_metadata` | `nodeId: 1:34` | Tìm id của từng màn hình và đọc ghi chú trong bản vẽ |
-| `use_figma` | `code` là [design/xuat-tu-figma.js](../design/xuat-tu-figma.js) | Lấy số liệu của mọi node đang hiện |
-| `get_screenshot` | `nodeId`, `maxDimension: 2000` | Lấy ảnh để làm ảnh đối chứng |
+| `get_nodes` | `fileKey`, `nodeIds` | Vị trí, kích thước, chữ, font, màu của từng node |
+| `get_images` | `fileKey`, `nodeIds` | Link tải ảnh PNG của từng node |
 
-`fileKey` là đoạn mã trong link Figma. Số liệu được lấy từ bản sao (`51trsuIqCxmapgxQO9hOCw`), vì khi gọi MCP vào file của đề bài, Figma báo tài khoản không có quyền truy cập.
+Token nằm trong file `.env` và chỉ máy chủ MCP dùng tới, không có trong repo hay báo cáo. Hai công cụ đều chỉ đọc.
+
+**Vì sao project có máy chủ MCP riêng:** máy chủ của Figma (`https://mcp.figma.com/mcp`) chỉ cho đăng nhập bằng trình duyệt (OAuth). Gửi access token tới đó thì nhận lỗi `401 Unauthorized`.
+
+Lệnh trên không cần ứng dụng AI nào. Ai dùng VS Code, Cursor hay ứng dụng hỗ trợ MCP khác cũng gọi được hai công cụ này, vì máy chủ đã khai báo trong `.mcp.json` với tên `figma-token`.
+
+`fileKey` là đoạn mã trong link Figma. Số liệu được lấy từ bản sao (`51trsuIqCxmapgxQO9hOCw`), vì tài khoản dùng để lấy số liệu không có quyền gọi API vào file của đề bài.
 
 Script đi qua cây node của từng màn hình và ghi lại những thuộc tính sau. Tọa độ được trừ đi góc trên bên trái của màn hình, để so trực tiếp với tọa độ trên trang web.
 
@@ -122,7 +120,7 @@ Script đi qua cây node của từng màn hình và ghi lại những thuộc t
 |---|---|---|
 | `b` | `[x, y, rộng, cao]` | `absoluteBoundingBox` |
 | `text` | Nội dung chữ | `characters` |
-| `s` | Từng đoạn chữ: font, kiểu, cỡ, chiều cao dòng, màu | `getStyledTextSegments` |
+| `s` | Từng đoạn chữ: font, kiểu, cỡ, chiều cao dòng, màu | `style`, `styleOverrideTable` |
 | `f` | Màu nền | `fills` |
 | `st`, `sw` | Màu và độ dày viền | `strokes`, `strokeWeight` |
 | `r` | Bo góc | `cornerRadius` |
@@ -136,9 +134,10 @@ Màn hình nào ứng với node nào:
 | `form-filled` | `1:2024` | `1:2239` |
 | `finish` | `1:2104` | `1:2349` |
 | `reject` | `1:2145` | `1:2396` |
-| `otp`, `popup` | đo từ ảnh chụp | đo từ ảnh chụp |
+| `otp` | `1:2186` | `1:2348` |
+| `popup` | `1:2445` | `1:2446` |
 
-**Riêng OTP và popup không lấy qua MCP**, vì gói Starter đã hết lượt gọi. Số liệu được đo trên ảnh chụp bản vẽ, mở bằng trình xem Figma trên web ở tỉ lệ 100%, rồi lưu theo cùng cấu trúc JSON.
+Bản vẽ OTP và popup trên desktop chỉ có khung nổi, không có nền phía sau. Script đặt khung vào giữa một nền tối 1440 x 924 để so vị trí ngang với web.
 
 ## Expected result lấy từ đâu
 
@@ -157,14 +156,14 @@ Với nguồn thứ nhất, file test không chứa số liệu thiết kế. M�
   key: 'digit-text',
   name: 'Số trong ô OTP',
   css: '.modal.otp .digit >> nth=0',      // tìm trên web
-  design: measureNamed('digit-text'),     // tìm trong design/raw/otp-<thiết bị>.json
+  design: measureNamed('Number'),         // tìm trong design/raw/otp-<thiết bị>.json
   checks: ['font', 'color'],              // chỉ so font và màu
 }
 ```
 
 `design` tìm node theo nội dung chữ, tên hoặc loại node, rồi `src/figma.ts` đổi sang cùng đơn vị với web: `Semi Bold` thành `600`, line-height `160%` của cỡ 16 thành `25.6px`, `rgba(...)` thành `rgb(...)`. Không tìm thấy node thì test báo lỗi, không bỏ qua.
 
-Hai giá trị được ghi cố định trong `src/catalog/form.ts` vì bản xuất không thể hiện trực tiếp: màu nút "Gửi" (`#FDB814`, nút có hai lớp màu chồng nhau mà script chỉ giữ một lớp) và chiều cao ô nhập (50px, Figma chỉ có đường kẻ ở đáy ô).
+Hai giá trị được ghi cố định vì bản xuất không thể hiện trực tiếp: màu nút "Gửi" và "Xác thực" (`#FDB814` trong `src/catalog/shared.ts`, nút có hai lớp màu chồng nhau mà script chỉ giữ một lớp) và chiều cao ô nhập (50px trong `src/catalog/form.ts`, Figma chỉ có đường kẻ ở đáy ô).
 
 **Ví dụ một phép so:**
 
@@ -198,11 +197,13 @@ Các thiết lập chính:
 | `timeout` | 120 giây cho bước đo | Đủ cho trang tải chậm |
 | `serviceWorkers` | `block` | Để chặn được mọi request gửi dữ liệu |
 
-Không có biến môi trường hay file `.env` nào cần tạo.
+Chạy test không cần biến môi trường hay file `.env`. File `.env` chỉ dùng cho `npm run design:update`.
 
 ## Vai trò của từng file
 
 - `design/raw/*.json`, `design/images/*.png`: số liệu và ảnh thiết kế.
+- `scripts/figma-mcp-server.mjs`: máy chủ MCP, dùng access token gọi Figma API.
+- `scripts/cap-nhat-design.mjs`: MCP client, lấy số liệu và ảnh rồi ghi vào `design/`. Lệnh `npm test` không dùng hai file này.
 - `src/catalog/`: danh sách phần tử cần kiểm tra. Mỗi phần tử có selector trên web, cách tìm trong Figma và các mục cần so.
 - `src/checks.ts`: các kiểm tra dùng chung cho file spec.
 - `src/behavior.ts`, `src/form-actions.ts`: các thao tác trên form và kết quả mong đợi.
@@ -228,13 +229,21 @@ Mỗi màn hình chỉ được mở và đo một lần cho mỗi thiết bị,
 
 ### Cập nhật design
 
-Khi thiết kế thay đổi, làm lại bước lấy số liệu:
+Khi thiết kế thay đổi:
 
-1. Mở project bằng một ứng dụng hỗ trợ MCP. `.mcp.json` đã khai báo máy chủ Figma.
-2. Đăng nhập tài khoản Figma có quyền xem file.
-3. Chạy `design/xuat-tu-figma.js` bằng công cụ `use_figma`, lưu từng màn hình vào `design/raw/`.
-4. Lấy lại ảnh bằng `get_screenshot`, lưu vào `design/images/`.
-5. Chạy `npm test`. File test không cần sửa, trừ khi chữ hoặc tên node dùng để tìm trong `src/catalog/` đã đổi.
+1. Trong Figma, vào Settings, mục Security, tạo personal access token với quyền `file_content:read`.
+2. Chép `.env.example` thành `.env`, điền token vào `FIGMA_TOKEN`. File `.env` đã nằm trong `.gitignore`.
+3. Chạy `npm run design:update`, rồi `npm test`.
+
+Cũng làm được trên GitHub Actions, không cần máy cá nhân:
+
+1. Vào **Settings > Environments > figma**, bấm **Add environment secret**, đặt tên `FIGMA_TOKEN` rồi dán token. Repo fork thì tự tạo environment `figma` trước.
+2. Vào **Actions > Test UI/UX > Run workflow**, chọn ô **Lấy lại thiết kế từ Figma trước khi test**, rồi bấm chạy.
+3. Thiết kế mới nằm trong thư mục `design/` của file **bao-cao**. Workflow không tự ghi vào repo, muốn dùng lâu dài thì chép vào `design/` rồi commit.
+
+Mỗi lần cập nhật tốn hai lượt gọi Figma. Gói Starter giới hạn số lượt mỗi tháng, hết lượt thì script báo lỗi và giữ nguyên `design/` cũ.
+
+File test không cần sửa, trừ khi chữ hoặc tên node dùng để tìm trong `src/catalog/` đã đổi. Nếu dùng file Figma khác thì sửa `FILE_KEY` và id các node ở đầu `scripts/cap-nhat-design.mjs`.
 
 ## An toàn
 
@@ -246,8 +255,6 @@ Khi thiết kế thay đổi, làm lại bước lấy số liệu:
 
 ## Giới hạn
 
-- Thiếu ảnh xuất từ Figma cho header, banner và form trống trên mobile vì hết lượt gọi MCP của gói Starter. Ảnh đối chứng ở các vùng đó được vẽ lại từ số liệu và có ghi chú. Nội dung ảnh banner mobile chưa được so.
-- Số liệu thiết kế của OTP và popup đo từ ảnh chụp, không phải xuất từ Figma, nên có thể lệch khoảng 1px. Font lấy theo hình chữ trong ảnh.
 - Thẻ gợi ý ở trang kết quả đổi ngẫu nhiên mỗi lần tải, nên số điểm khác nhau có thể chênh vài điểm giữa các lần chạy.
 - Họ tên mẫu trong Figma ("111A Pastuer") bị web báo sai định dạng, nên test điền "Nguyen Van A" và không so nội dung ô này. Tên chi nhánh cũng không so vì là dữ liệu thay đổi.
 - Figma có vài chỗ không thống nhất giữa desktop và mobile. Các lỗi này có ghi chú trong báo cáo.

@@ -1,13 +1,13 @@
 {
- "id": "popup-desktop",
+ "id": "1:2445",
+ "name": "Popup / Desktop & Tablet",
  "w": 1440,
  "h": 924,
- "source": "Đo từ ảnh chụp trình xem Figma ở tỉ lệ 100%, độ nét gấp 3",
  "nodes": [
   {
-   "id": "popup-desktop",
+   "id": "nen",
    "t": "FRAME",
-   "n": "screen",
+   "n": "Nền tối phía sau",
    "b": [
     0,
     0,
@@ -17,9 +17,9 @@
    "f": "rgba(64,64,64,1)"
   },
   {
-   "id": "popup-desktop:dialog",
-   "t": "FRAME",
-   "n": "dialog",
+   "id": "1:2445",
+   "t": "INSTANCE",
+   "n": "Popup / Desktop & Tablet",
    "b": [
     430,
     337,
@@ -30,21 +30,9 @@
    "r": 5
   },
   {
-   "id": "popup-desktop:close",
-   "t": "FRAME",
-   "n": "close",
-   "b": [
-    980.5,
-    353.3,
-    14,
-    14
-   ],
-   "f": null
-  },
-  {
-   "id": "popup-desktop:icon",
-   "t": "FRAME",
-   "n": "icon",
+   "id": "I1:2445;2775:3207",
+   "t": "INSTANCE",
+   "n": "Status",
    "b": [
     460,
     387,
@@ -54,14 +42,26 @@
    "f": null
   },
   {
-   "id": "popup-desktop:title",
+   "id": "I1:2445;2775:3207;1922:2788",
+   "t": "GROUP",
+   "n": "Group 13811",
+   "b": [
+    482.5,
+    399.5,
+    5,
+    25
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2445;2775:3209",
    "t": "TEXT",
-   "n": "title",
+   "n": "Đặt câu hỏi",
    "b": [
     460,
-    459,
-    271.1,
-    24.2
+    457,
+    520,
+    24
    ],
    "text": "Tiêu đề cảnh báo/thông báo",
    "s": [
@@ -70,19 +70,19 @@
      "Inter",
      "Semi Bold",
      20,
-     "AUTO",
+     "120%",
      "rgba(0,0,0,1)"
     ]
    ]
   },
   {
-   "id": "popup-desktop:body",
+   "id": "I1:2445;6053:1736",
    "t": "TEXT",
-   "n": "body",
+   "n": "Message",
    "b": [
-    459.4,
-    499.7,
-    306.3,
+    460,
+    501,
+    520,
     26
    ],
    "text": "Đây là nội dung của thông báo/cảnh báo",
@@ -92,10 +92,65 @@
      "Inter",
      "Regular",
      16,
-     "26px",
+     "160%",
      "rgba(0,0,0,1)"
     ]
    ]
+  },
+  {
+   "id": "I1:2445;2775:3211",
+   "t": "INSTANCE",
+   "n": "Close Button",
+   "b": [
+    974,
+    347,
+    26,
+    26
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2445;2775:3211;102:699",
+   "t": "GROUP",
+   "n": "Group 13394",
+   "b": [
+    977.6,
+    350.5,
+    19.9,
+    19.9
+   ],
+   "f": null,
+   "r": 0.3333333432674408
+  },
+  {
+   "id": "I1:2445;2775:3211;102:697",
+   "t": "RECTANGLE",
+   "n": "Rectangle 1688",
+   "b": [
+    982.3,
+    355,
+    10.7,
+    10.7
+   ],
+   "f": "rgba(0,0,0,1)",
+   "st": "rgba(0,0,0,1)",
+   "sw": 0.699999988079071,
+   "r": 0.3333333432674408
+  },
+  {
+   "id": "I1:2445;2775:3211;102:698",
+   "t": "RECTANGLE",
+   "n": "Rectangle 1689",
+   "b": [
+    982,
+    355,
+    10.7,
+    10.7
+   ],
+   "f": "rgba(0,0,0,1)",
+   "st": "rgba(0,0,0,1)",
+   "sw": 0.699999988079071,
+   "r": 0.3333333432674408
   }
  ]
 }

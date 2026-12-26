@@ -1,52 +1,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { Box, designOf, FigmaScreen, loadScreen, MODALS, Screen, Viewport } from './figma';
+import { Box, designOf, loadScreen, MODALS, Screen, Viewport } from './figma';
 import { CAPTURE_DIR } from './site';
 
 const IMAGES = path.join(__dirname, '..', 'design', 'images');
 const PAD = 24;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Khung mobile trong Figma bị cắt ở một màn hình, nên ảnh được xuất từng phần rồi ghép. Phần xuất rộng hơn khung 5px mỗi bên. */
+/** Khung mobile trong Figma bị cắt ở một màn hình, nên ảnh được xuất từng phần rồi ghép. Ảnh có `x: -5` rộng hơn khung 5px mỗi bên vì tính cả bóng đổ. */
+const HEADER = { file: 'part-header-mobile', x: 0, y: 0 };
+/** Ảnh banner có thêm 4px bóng đổ phía trên, header vẽ sau để che phần đó. */
+const TOP = [{ file: 'part-banner-mobile', x: -5, y: 56 }, HEADER];
 const PARTS: Partial<Record<Screen, { file: string; x: number; y: number }[]>> = {
-  'form-error': [{ file: 'part-form-error-mobile', x: -5, y: 384 }, { file: 'part-footer-mobile', x: 0, y: 1666 }],
-  'form-filled': [{ file: 'part-form-filled-mobile', x: -5, y: 384 }, { file: 'part-footer-mobile', x: 0, y: 1498 }],
-  'form-empty': [{ file: 'part-footer-mobile', x: 0, y: 1498 }],
-  finish: [{ file: 'part-finish-mobile', x: -5, y: 60 }],
-  reject: [{ file: 'part-reject-mobile', x: -5, y: 60 }],
+  'form-error': [...TOP, { file: 'part-form-error-mobile', x: -5, y: 384 }, { file: 'part-footer-mobile', x: 0, y: 1666 }],
+  'form-filled': [...TOP, { file: 'part-form-filled-mobile', x: -5, y: 384 }, { file: 'part-footer-mobile', x: 0, y: 1498 }],
+  'form-empty': [...TOP, { file: 'part-form-empty-mobile', x: -5, y: 384 }, { file: 'part-footer-mobile', x: 0, y: 1498 }],
+  finish: [HEADER, { file: 'part-finish-mobile', x: -5, y: 60 }],
+  reject: [HEADER, { file: 'part-reject-mobile', x: -5, y: 60 }],
 };
 
-/** Vẽ lại màn hình từ số liệu Figma, dùng cho vùng chưa có ảnh xuất. */
-function redraw(s: FigmaScreen, height: number): Buffer {
-  // Nút "Đăng nhập" chỉ hiện khi rê chuột vào icon menu; ảnh xuất của Figma cũng không có.
-  const hidden = (n: FigmaScreen['nodes'][number]) => /6308:24(17|19)$/.test(n.id);
-  const shapes = s.nodes.filter((n) => !hidden(n)).map((n) => {
-    const [x, y, w, h] = n.b;
-    if (n.t === 'TEXT') {
-      const [, , style, size, , color] = n.s![0];
-      const perLine = Math.max(1, Math.floor(w / (size * 0.52)));
-      const lines = n.text!.split(' ').reduce<string[]>((acc, word) => {
-        const last = acc[acc.length - 1];
-        if (last !== undefined && `${last} ${word}`.length <= perLine) acc[acc.length - 1] = `${last} ${word}`;
-        else acc.push(word);
-        return acc;
-      }, []);
-      const step = h / lines.length;
-      return lines.map((l, i) => `<text x="${x}" y="${y + step * (i + 0.5) + size * 0.35}" font-family="Inter, Arial" font-size="${size}" font-weight="${style === 'Regular' ? 400 : 600}" fill="${color}">${esc(l)}</text>`).join('');
-    }
-    if (n.t === 'LINE') return `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${n.st}" stroke-width="${n.sw}"/>`;
-    const fill = n.n.startsWith('Button / Normal') ? 'rgb(253,184,20)' : n.f === 'IMAGE' ? '#d9d9d9' : n.f?.startsWith('rgba') ? n.f : 'none';
-    if (n.t === 'ELLIPSE') {
-      const r = (w - Number(n.sw ?? 0)) / 2; // Figma vẽ viền vào phía trong
-      return `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${r}" fill="${fill}" stroke="${n.st ?? 'none'}" stroke-width="${n.sw ?? 0}"/>`;
-    }
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${n.r ?? 0}" fill="${fill}" stroke="${n.st ?? 'none'}"/>`;
-  });
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${s.w}" height="${height}">${shapes.join('')}</svg>`);
-}
-
-const figmaImages = new Map<string, Promise<{ png: Buffer; exported: Box[] }>>();
+const figmaImages = new Map<string, Promise<Buffer>>();
 function figmaImage(screen: Screen, viewport: Viewport) {
   const key = `${screen}-${viewport}`;
   if (!figmaImages.has(key)) figmaImages.set(key, build());
@@ -55,19 +29,17 @@ function figmaImage(screen: Screen, viewport: Viewport) {
   async function build() {
     const s = loadScreen(screen, viewport);
     if (viewport === 'desktop' || MODALS.includes(screen)) {
-      return { png: fs.readFileSync(path.join(IMAGES, `${designOf(screen, viewport)}.png`)), exported: [{ x: 0, y: 0, w: s.w, h: s.h }] };
+      return fs.readFileSync(path.join(IMAGES, `${designOf(screen, viewport)}.png`));
     }
     const height = Math.ceil(Math.max(...s.nodes.map((n) => n.b[1] + n.b[3])));
-    const exported: Box[] = [];
     const layers = [];
     for (const p of PARTS[screen]!) {
       const img = sharp(path.join(IMAGES, `${p.file}.png`));
       const { height: h } = await img.metadata();
       const clipped = Math.min(h!, height - p.y);
       layers.push({ input: await img.extract({ left: -p.x, top: 0, width: s.w, height: clipped }).png().toBuffer(), left: 0, top: p.y });
-      exported.push({ x: 0, y: p.y, w: s.w, h: clipped });
     }
-    return { png: await sharp(redraw(s, height)).composite(layers).png().toBuffer(), exported };
+    return sharp({ create: { width: s.w, height, channels: 3, background: '#ffffff' } }).composite(layers).png().toBuffer();
   }
 }
 
@@ -101,17 +73,16 @@ export async function flatAreas(screen: Screen, viewport: Viewport, figma?: stri
     }
     return undefined;
   };
-  return Promise.all([find((await figmaImage(screen, viewport)).png, figma), find(fs.readFileSync(path.join(CAPTURE_DIR, `${screen}-${viewport}.png`)), web)]);
+  return Promise.all([find(await figmaImage(screen, viewport), figma), find(fs.readFileSync(path.join(CAPTURE_DIR, `${screen}-${viewport}.png`)), web)]);
 }
 
 /** Ảnh đối chứng: Figma bên trái, web bên phải (phần tử rộng thì Figma ở trên, web ở dưới), phần tử được khoanh đỏ, khoảng cách bị lệch có thước xanh. */
 export async function sideBySide(screen: Screen, viewport: Viewport, title: string, figmaBox: Box | undefined, webBox: Box | undefined, rulers: Rulers = {}): Promise<Buffer> {
   const figma = await figmaImage(screen, viewport);
   const web = fs.readFileSync(path.join(CAPTURE_DIR, `${screen}-${viewport}.png`));
-  const inExport = figmaBox && figma.exported.some((e) => figmaBox.y >= e.y - 1 && figmaBox.y + figmaBox.h <= e.y + e.h + 1);
   // Phần tử chỉ có ở một bên: bên kia cắt cùng vị trí để thấy chỗ trống.
   const sides = [
-    { label: `THIẾT KẾ (FIGMA)${figmaBox ? (inExport ? '' : ' - vẽ lại, chưa có ảnh gốc') : ' - không có nội dung này'}`, png: figma.png, box: figmaBox ?? webBox!, mark: !!figmaBox, above: rulers.above?.figma ?? 0 },
+    { label: `THIẾT KẾ (FIGMA)${figmaBox ? '' : ' - không có nội dung này'}`, png: figma, box: figmaBox ?? webBox!, mark: !!figmaBox, above: rulers.above?.figma ?? 0 },
     { label: `WEB${webBox ? '' : ' - không có nội dung này'}`, png: web, box: webBox ?? figmaBox!, mark: !!webBox, above: rulers.above?.web ?? 0 },
   ];
   const HEAD = 56;
@@ -159,7 +130,7 @@ async function picture(png: Buffer, box: Box): Promise<Picture> {
 
 /** So hai hình. `distance` là độ lệch của vùng khác nhau nhiều nhất, từ 0 (giống) đến 1. Lấy vùng tệ nhất vì nền banner giống nhau che mất phần hình khác. */
 export async function comparePictures(screen: Screen, viewport: Viewport, figmaBox: Box, webBox: Box): Promise<{ figma: Picture; web: Picture; distance: number }> {
-  const figma = await picture((await figmaImage(screen, viewport)).png, figmaBox);
+  const figma = await picture(await figmaImage(screen, viewport), figmaBox);
   const web = await picture(fs.readFileSync(path.join(CAPTURE_DIR, `${screen}-${viewport}.png`)), webBox);
   const tiles = new Array<number>(64).fill(0);
   figma.pixels.forEach((v, i) => {

@@ -50,9 +50,12 @@ export const boxMeasure = (n: FigmaNode): Measured => ({
 export const node = (test: (n: FigmaNode) => boolean, what: string, nth = 0) => (s: FigmaScreen) =>
   boxMeasure(must(s.nodes.filter(test)[nth], what));
 
-/** Tìm theo đúng tên node, dùng cho màn hình đo từ ảnh chụp. */
+/** Tìm theo đúng tên node, dùng cho OTP và popup. */
 export const named = (name: string) => node((n) => n.n === name, name);
 export const measureNamed = (...names: string[]) => (s: FigmaScreen) => measureText(names.map((name) => must(texts(s).find((n) => n.n === name), name)));
+
+/** Nút chính có hai lớp màu chồng nhau, bản xuất chỉ giữ lớp trắng ở dưới. Lớp nhìn thấy là vàng #FDB814. */
+export const submitButton = (s: FigmaScreen): Measured => ({ ...node((n) => n.n.startsWith('Button / Normal'), 'nút chính')(s), background: 'rgb(253, 184, 20)' });
 
 // ---- Phần tử dùng chung ----
 

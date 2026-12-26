@@ -1,13 +1,13 @@
 {
- "id": "otp-desktop",
+ "id": "1:2186",
+ "name": "OTP",
  "w": 1440,
  "h": 924,
- "source": "Đo từ ảnh chụp trình xem Figma ở tỉ lệ 100%, độ nét gấp 3",
  "nodes": [
   {
-   "id": "otp-desktop",
+   "id": "nen",
    "t": "FRAME",
-   "n": "screen",
+   "n": "Nền tối phía sau",
    "b": [
     0,
     0,
@@ -17,9 +17,9 @@
    "f": "rgba(64,64,64,1)"
   },
   {
-   "id": "otp-desktop:dialog",
-   "t": "FRAME",
-   "n": "dialog",
+   "id": "1:2186",
+   "t": "INSTANCE",
+   "n": "OTP",
    "b": [
     430,
     276,
@@ -30,21 +30,9 @@
    "r": 5
   },
   {
-   "id": "otp-desktop:close",
-   "t": "FRAME",
-   "n": "close",
-   "b": [
-    980.7,
-    292.5,
-    14,
-    14
-   ],
-   "f": null
-  },
-  {
-   "id": "otp-desktop:logo",
-   "t": "FRAME",
-   "n": "logo",
+   "id": "I1:2186;8114:5048",
+   "t": "GROUP",
+   "n": "Icon",
    "b": [
     460,
     306,
@@ -54,13 +42,13 @@
    "f": null
   },
   {
-   "id": "otp-desktop:title",
+   "id": "I1:2186;6887:2194",
    "t": "TEXT",
-   "n": "title",
+   "n": "OTP Title",
    "b": [
     460,
     358,
-    158.2,
+    520,
     29
    ],
    "text": "Nhập mã OTP",
@@ -70,19 +58,19 @@
      "Inter",
      "Semi Bold",
      24,
-     "AUTO",
+     "120%",
      "rgba(0,0,0,1)"
     ]
    ]
   },
   {
-   "id": "otp-desktop:desc",
+   "id": "I1:2186;6887:2206",
    "t": "TEXT",
-   "n": "desc",
+   "n": "OTP Description",
    "b": [
-    459.6,
-    408,
-    387.4,
+    460,
+    407,
+    520,
     26
    ],
    "text": "Mã OTP đã được gửi đến số điện thoại 098xxxx859",
@@ -92,15 +80,27 @@
      "Inter",
      "Regular",
      16,
-     "26px",
+     "160%",
      "rgba(0,0,0,1)"
     ]
    ]
   },
   {
-   "id": "otp-desktop:digit-1",
-   "t": "FRAME",
-   "n": "digit-1",
+   "id": "I1:2186;6887:7576",
+   "t": "INSTANCE",
+   "n": "Input",
+   "b": [
+    460,
+    453,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:7576;6887:2213",
+   "t": "RECTANGLE",
+   "n": "Icon Background",
    "b": [
     460,
     453,
@@ -113,9 +113,43 @@
    "r": 10
   },
   {
-   "id": "otp-desktop:digit-2",
-   "t": "FRAME",
-   "n": "digit-2",
+   "id": "I1:2186;6887:7576;6887:2219",
+   "t": "TEXT",
+   "n": "Number",
+   "b": [
+    480,
+    465,
+    11,
+    26
+   ],
+   "text": "3",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "I1:2186;6887:7580",
+   "t": "INSTANCE",
+   "n": "Rectangle 1708",
+   "b": [
+    535,
+    453,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:7580;6887:2218",
+   "t": "RECTANGLE",
+   "n": "Icon Background",
    "b": [
     535,
     453,
@@ -123,14 +157,38 @@
     50
    ],
    "f": "rgba(255,255,255,1)",
-   "st": "rgba(228,228,228,1)",
+   "st": "GRADIENT_LINEAR",
    "sw": 1,
    "r": 10
   },
   {
-   "id": "otp-desktop:digit-3",
-   "t": "FRAME",
-   "n": "digit-3",
+   "id": "I1:2186;6887:7580;6887:7571",
+   "t": "RECTANGLE",
+   "n": "animation_300_l2rbk58v 1",
+   "b": [
+    542,
+    456,
+    36,
+    43
+   ],
+   "f": "IMAGE"
+  },
+  {
+   "id": "I1:2186;6887:7584",
+   "t": "INSTANCE",
+   "n": "Rectangle 1709",
+   "b": [
+    610,
+    453,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:7584;6887:7574",
+   "t": "RECTANGLE",
+   "n": "Icon Background",
    "b": [
     610,
     453,
@@ -143,9 +201,21 @@
    "r": 10
   },
   {
-   "id": "otp-desktop:digit-4",
-   "t": "FRAME",
-   "n": "digit-4",
+   "id": "I1:2186;6887:7587",
+   "t": "INSTANCE",
+   "n": "Rectangle 1710",
+   "b": [
+    685,
+    453,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:7587;6887:7574",
+   "t": "RECTANGLE",
+   "n": "Icon Background",
    "b": [
     685,
     453,
@@ -158,9 +228,21 @@
    "r": 10
   },
   {
-   "id": "otp-desktop:digit-5",
-   "t": "FRAME",
-   "n": "digit-5",
+   "id": "I1:2186;6887:7590",
+   "t": "INSTANCE",
+   "n": "Rectangle 1711",
+   "b": [
+    760,
+    453,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:7590;6887:7574",
+   "t": "RECTANGLE",
+   "n": "Icon Background",
    "b": [
     760,
     453,
@@ -173,9 +255,21 @@
    "r": 10
   },
   {
-   "id": "otp-desktop:digit-6",
-   "t": "FRAME",
-   "n": "digit-6",
+   "id": "I1:2186;6887:7593",
+   "t": "INSTANCE",
+   "n": "Rectangle 1712",
+   "b": [
+    835,
+    453,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:7593;6887:7574",
+   "t": "RECTANGLE",
+   "n": "Icon Background",
    "b": [
     835,
     453,
@@ -188,92 +282,104 @@
    "r": 10
   },
   {
-   "id": "otp-desktop:digit-text",
+   "id": "I1:2186;6887:7602",
    "t": "TEXT",
-   "n": "digit-text",
+   "n": "OTP Timer Text",
    "b": [
-    480,
-    464.6,
-    10.2,
+    460,
+    523,
+    169,
     26
    ],
-   "text": "3",
-   "s": [
-    [
-     "",
-     "Inter",
-     "Semi Bold",
-     16,
-     "26px",
-     "rgba(0,0,0,1)"
-    ]
-   ]
-  },
-  {
-   "id": "otp-desktop:timer",
-   "t": "TEXT",
-   "n": "timer",
-   "b": [
-    459.6,
-    522.7,
-    168.7,
-    26
-   ],
-   "text": "Mã OTP hiệu lực trong",
+   "text": "Mã OTP hiệu lực trong ",
    "s": [
     [
      "",
      "Inter",
      "Regular",
      16,
-     "26px",
+     "160%",
      "rgba(0,0,0,1)"
     ]
    ]
   },
   {
-   "id": "otp-desktop:timer-bold",
-   "t": "TEXT",
-   "n": "timer-bold",
+   "id": "I1:2186;6889:2011",
+   "t": "INSTANCE",
+   "n": "Countdown",
    "b": [
     634,
-    522.7,
-    64.1,
+    523,
+    29,
     26
    ],
-   "text": "180 giây",
+   "f": null
+  },
+  {
+   "id": "I1:2186;6889:2011;6889:2006",
+   "t": "TEXT",
+   "n": "180",
+   "b": [
+    634,
+    523,
+    29,
+    26
+   ],
+   "text": "180",
    "s": [
     [
      "",
      "Inter",
      "Semi Bold",
      16,
-     "26px",
+     "160%",
      "rgba(0,0,0,1)"
     ]
    ]
   },
   {
-   "id": "otp-desktop:submit",
-   "t": "FRAME",
-   "n": "submit",
+   "id": "I1:2186;6889:2010",
+   "t": "TEXT",
+   "n": "OTP Timer Unit",
+   "b": [
+    668,
+    523,
+    33,
+    26
+   ],
+   "text": "giây",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "I1:2186;6887:9993",
+   "t": "INSTANCE",
+   "n": "Button / Normal / Desktop hover white",
    "b": [
     850,
     569,
     130,
     48
    ],
-   "f": "rgba(253,184,20,1)",
+   "f": "rgba(255,255,255,1)",
    "r": 5
   },
   {
-   "id": "otp-desktop:submit-text",
+   "id": "I1:2186;6887:9993;45:241",
    "t": "TEXT",
-   "n": "submit-text",
+   "n": "Button text",
    "b": [
     880,
-    579.7,
-    68.3,
+    580,
+    70,
     26
    ],
    "text": "Xác thực",
@@ -283,10 +389,65 @@
      "Inter",
      "Semi Bold",
      16,
-     "26px",
+     "160%",
      "rgba(0,0,0,1)"
     ]
    ]
+  },
+  {
+   "id": "I1:2186;6887:9997",
+   "t": "INSTANCE",
+   "n": "Close Button",
+   "b": [
+    974,
+    286,
+    26,
+    26
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2186;6887:9997;102:699",
+   "t": "GROUP",
+   "n": "Group 13394",
+   "b": [
+    976.8,
+    288.8,
+    21.6,
+    21.6
+   ],
+   "f": null,
+   "r": 0.3611111342906952
+  },
+  {
+   "id": "I1:2186;6887:9997;102:697",
+   "t": "RECTANGLE",
+   "n": "Rectangle 1688",
+   "b": [
+    981.9,
+    293.6,
+    11.6,
+    11.6
+   ],
+   "f": "rgba(0,0,0,1)",
+   "st": "rgba(0,0,0,1)",
+   "sw": 0.7583333253860474,
+   "r": 0.3611111342906952
+  },
+  {
+   "id": "I1:2186;6887:9997;102:698",
+   "t": "RECTANGLE",
+   "n": "Rectangle 1689",
+   "b": [
+    981.6,
+    293.6,
+    11.6,
+    11.6
+   ],
+   "f": "rgba(0,0,0,1)",
+   "st": "rgba(0,0,0,1)",
+   "sw": 0.7583333253860474,
+   "r": 0.3611111342906952
   }
  ]
 }

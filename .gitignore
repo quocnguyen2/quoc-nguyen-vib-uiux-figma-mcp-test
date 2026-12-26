@@ -11,7 +11,7 @@ node_modules/
 # Thông tin riêng
 .env
 .env.*
-/.claude/
+!.env.example
 
 # Máy và editor
 *.log

@@ -1,6 +1,6 @@
 # Test UI/UX form vay mua nhà VIB theo Figma
 
-Tool automation dùng Playwright để so form vay mua nhà trên web VIB với bản thiết kế Figma. Số liệu thiết kế được lấy qua Figma MCP Server. Chỗ nào web khác thiết kế thì test FAIL, kèm ảnh Figma và ảnh web đặt cạnh nhau.
+Tool automation dùng Playwright để so form vay mua nhà trên web VIB với bản thiết kế Figma. Số liệu thiết kế được lấy từ Figma qua MCP Server. Chỗ nào web khác thiết kế thì test FAIL, kèm ảnh Figma và ảnh web đặt cạnh nhau.
 
 ## Yêu cầu bài test
 
@@ -81,7 +81,7 @@ Cách này không cần cài gì, nhưng phải đăng nhập GitHub.
 
 1. Bấm **Fork** để tạo bản sao của repo về tài khoản của bạn, vì GitHub chỉ cho người có quyền ghi bấm chạy. Chủ repo bỏ qua bước này.
 2. Vào tab **Actions**. Nếu GitHub hỏi, bấm nút đồng ý bật workflow.
-3. Chọn **Test UI/UX** ở cột bên trái, bấm **Run workflow**, rồi bấm **Run workflow** lần nữa.
+3. Chọn **Test UI/UX** ở cột bên trái, bấm **Run workflow**, rồi bấm **Run workflow** lần nữa. Ô **Lấy lại thiết kế từ Figma** để trống, vì ô này cần access token.
 
 Mất khoảng 3 phút.
 
@@ -107,9 +107,9 @@ Mỗi test chạy trên desktop (1440px) và mobile (375px).
 
 Chạy riêng một màn hình: `npm run test:form`, `test:otp`, `test:success`, `test:reject`, `test:popup`. Chạy riêng một nhóm: `npm run test:ui`, `test:ux`, `test:validation`, `test:workflow`.
 
-## Figma MCP được dùng thế nào
+## Lấy thiết kế từ Figma thế nào
 
-1. Công cụ `use_figma` của Figma MCP đọc bản vẽ: vị trí, kích thước, chữ, font, màu của từng thành phần. Kết quả lưu vào `design/`. Bước này chỉ làm một lần.
+1. `npm run design:update` gọi Figma API bằng access token, thông qua máy chủ MCP trong `scripts/`, để đọc vị trí, kích thước, chữ, font, màu và ảnh của từng màn hình. Kết quả lưu vào `design/`. Bước này đã làm sẵn, chỉ cần chạy lại khi thiết kế đổi ([hướng dẫn](docs/CHI-TIET.md#cập-nhật-design)).
 2. Khi chạy test, Playwright mở web thật, đo đúng các thành phần đó rồi so với `design/`.
 
 ## Vì sao phải chạy headed

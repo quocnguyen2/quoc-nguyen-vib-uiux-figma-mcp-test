@@ -7,6 +7,7 @@
     "test": "playwright test",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
+    "design:update": "node scripts/cap-nhat-design.mjs",
     "test:ui": "playwright test --grep @UI",
     "test:ux": "playwright test --grep @UX",
     "test:validation": "playwright test --grep @Validation",
@@ -22,9 +23,11 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "sharp": "^0.35.6",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "zod": "^4.6.7"
   }
 }

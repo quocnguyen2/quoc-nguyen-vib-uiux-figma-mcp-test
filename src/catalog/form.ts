@@ -1,5 +1,5 @@
 import { FigmaScreen, Measured, measureText, rgb } from '../figma';
-import { boxMeasure, Element, must, node, page, headerPart, part, TEXT, text, textNode, texts } from './shared';
+import { boxMeasure, Element, must, node, page, headerPart, part, submitButton, TEXT, text, textNode, texts } from './shared';
 
 export type Field = { id: string; name: string; label: RegExp; group: string; labelCss: string; control: string; valueCss: string; required: RegExp | null; ordered?: boolean };
 const select = (id: string, name: string, label: RegExp, required: RegExp | null): Field => ({
@@ -89,9 +89,8 @@ const banner: Element[] = [
   },
   {
     key: 'banner', name: 'Ảnh banner', css: '#banner-form img', kind: 'box', flow: true,
-    checks: ['x', 'y', 'w', 'h'], viewports: ['mobile'],
+    checks: ['x', 'y', 'w', 'h', 'image'], viewports: ['mobile'],
     design: node((n) => n.n === 'Banner', 'banner'),
-    note: 'Chưa so nội dung ảnh trên mobile: thiếu ảnh banner xuất từ Figma.',
   },
   {
     key: 'title', name: 'Tiêu đề form', css: '#banner-form h3', kind: 'text', viewports: ['desktop'], checks: TEXT, relativeTo: { key: 'banner', edge: 'top' },
@@ -146,8 +145,7 @@ const radios: Element[] = ['Nam', 'Nữ'].flatMap((label, i): Element[] => [
 const submit: Element[] = [
   {
     key: 'submit', name: 'Nút "Gửi"', css: '#submit-btn', kind: 'box', checks: ['x', 'y', 'w', 'h', 'background', 'radius'], flow: true,
-    // Nút có hai lớp màu chồng nhau, bản xuất chỉ giữ lớp trắng ở dưới. Lớp nhìn thấy là vàng #FDB814.
-    design: (s) => ({ ...node((n) => n.n.startsWith('Button / Normal'), 'nút Gửi')(s), background: 'rgb(253, 184, 20)' }),
+    design: submitButton,
   },
   { key: 'submit-text', name: 'Chữ trên nút "Gửi"', css: '#submit-btn span', kind: 'text', checks: ['text', 'font', 'color'], design: text(/^Gửi$/) },
 ];
