@@ -11,38 +11,65 @@ Tool automation dùng Playwright để so form vay mua nhà trên web VIB với 
 | Web | https://www.vib.com.vn/vn/vay-mua-nha/dang-ky |
 | Bài nộp | Link git code và hướng dẫn chạy |
 
-## Hướng dẫn chạy
+## Xem báo cáo ngay, không cần chạy
 
-**1. Chuẩn bị**
+1. Mở [reports/bao-cao.html](reports/bao-cao.html) trên GitHub.
+2. Bấm nút **Download raw file** (biểu tượng mũi tên xuống, góc trên bên phải của file).
+3. Mở file vừa tải bằng trình duyệt. Ảnh nằm sẵn trong file.
+
+Đây là báo cáo của lần chạy gần nhất được lưu vào repo. Muốn có kết quả mới thì chạy theo một trong hai cách dưới đây. Hai cách cho cùng kết quả.
+
+> Nhiều test FAIL là kết quả đúng, vì đó là những chỗ web khác thiết kế. Vì vậy `npm test` kết thúc với mã lỗi 1 và lần chạy trên GitHub hiện màu đỏ.
+
+Cả hai cách đều không cần tài khoản Figma, access token hay MCP. Số liệu và ảnh thiết kế đã nằm trong thư mục `design/`.
+
+## Cách 1: Chạy trên máy
+
+**Chuẩn bị**
 
 - [Node.js](https://nodejs.org) 20 trở lên
 - Google Chrome
 - Máy có màn hình desktop và vào được vib.com.vn. Web chặn trình duyệt chạy ẩn, nên test mở cửa sổ Chrome thật.
 
-Không cần tài khoản Figma, access token hay MCP. Số liệu và ảnh thiết kế đã nằm trong thư mục `design/`.
-
-**2. Tải code và cài đặt**
+**Chạy**
 
 ```bash
 git clone https://github.com/quocnguyen2/quoc-nguyen-vib-uiux-figma-mcp-test.git
 cd quoc-nguyen-vib-uiux-figma-mcp-test
 npm ci
-```
-
-**3. Chạy test**
-
-```bash
 npm test
 ```
 
-Mất khoảng 2 phút. Vài cửa sổ Chrome sẽ tự mở rồi tự đóng, đừng bấm vào chúng trong lúc chạy.
+Mất khoảng 2 phút. Vài cửa sổ Chrome sẽ tự mở rồi tự đóng. Để yên chuột trong lúc chạy, vì con trỏ nằm trên cửa sổ Chrome có thể làm sai kết quả.
 
-**4. Xem kết quả**
+**Lấy báo cáo**
 
-- Mở `reports/bao-cao.html` bằng trình duyệt: báo cáo tổng hợp, lỗi quan trọng nằm trên cùng, có ảnh đối chứng. Repo có sẵn báo cáo của lần chạy gần nhất nên xem được ngay mà chưa cần chạy.
-- `npm run report`: báo cáo Playwright, chi tiết từng test.
+| Báo cáo | Cách mở |
+|---|---|
+| Tổng hợp: lỗi quan trọng nằm trên cùng, có ảnh đối chứng | Mở file `reports/bao-cao.html` trong thư mục project |
+| Playwright: chi tiết từng test | Chạy `npm run report` |
 
-> Nhiều test FAIL là kết quả đúng, vì đó là những chỗ web khác thiết kế. `npm test` cũng kết thúc với mã lỗi 1 vì lý do này.
+Mỗi lần chạy lại, cả hai báo cáo được ghi đè.
+
+## Cách 2: Chạy trên GitHub Actions
+
+Cách này không cần cài gì, nhưng phải đăng nhập GitHub.
+
+**Chạy**
+
+1. Bấm **Fork** để tạo bản sao của repo về tài khoản của bạn, vì GitHub chỉ cho người có quyền ghi bấm chạy. Chủ repo bỏ qua bước này.
+2. Vào tab **Actions**. Nếu GitHub hỏi, bấm nút đồng ý bật workflow.
+3. Chọn **Test UI/UX** ở cột bên trái, bấm **Run workflow**, rồi bấm **Run workflow** lần nữa.
+
+Mất khoảng 3 phút.
+
+**Lấy báo cáo**
+
+1. Mở lần chạy vừa xong. Xem lần chạy có sẵn thì vào [danh sách các lần chạy](https://github.com/quocnguyen2/quoc-nguyen-vib-uiux-figma-mcp-test/actions/workflows/test.yml), không cần fork.
+2. Kéo xuống mục **Artifacts** ở cuối trang, bấm **bao-cao** để tải file zip.
+3. Giải nén, rồi mở `reports/bao-cao.html` (tổng hợp) hoặc `playwright-report/index.html` (chi tiết từng test).
+
+GitHub tự xóa file này sau một thời gian, mặc định là 90 ngày.
 
 ## Kiểm tra những gì
 
@@ -64,10 +91,6 @@ Chạy riêng một màn hình: `npm run test:form`, `test:otp`, `test:success`,
 2. Khi chạy test, Playwright mở web thật, đo đúng các thành phần đó rồi so với `design/`.
 
 Riêng OTP và popup được đo từ ảnh chụp bản vẽ trên web Figma, vì gói Figma miễn phí đã hết lượt gọi MCP. File `.mcp.json` chỉ dùng khi cần lấy lại số liệu.
-
-## Chạy trên GitHub Actions
-
-Vào tab **Actions**, chọn **Test UI/UX**, bấm **Run workflow**. Mất khoảng 3 phút. Báo cáo nằm ở mục **Artifacts** cuối trang của lần chạy ([các lần chạy](https://github.com/quocnguyen2/quoc-nguyen-vib-uiux-figma-mcp-test/actions/workflows/test.yml)). Lần chạy hiện màu đỏ khi web khác thiết kế.
 
 ## An toàn
 
