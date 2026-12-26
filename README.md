@@ -25,24 +25,43 @@ Cả hai cách đều không cần tài khoản Figma, access token hay MCP. S�
 
 ## Cách 1: Chạy trên máy
 
-**Chuẩn bị**
+Cần máy có màn hình desktop và vào được vib.com.vn. Web chặn trình duyệt chạy ẩn, nên test mở cửa sổ Chrome thật.
 
-- [Node.js](https://nodejs.org) 20 trở lên
-- Google Chrome
-- Máy có màn hình desktop và vào được vib.com.vn. Web chặn trình duyệt chạy ẩn, nên test mở cửa sổ Chrome thật.
+**Bước 1. Cài Node.js** (bỏ qua nếu đã có)
 
-**Chạy**
+Mở terminal, gõ `node -v`. Nếu hiện `v20` trở lên thì sang bước 2. Nếu báo lỗi hoặc phiên bản thấp hơn:
+
+- Mọi hệ điều hành: tải bản **LTS** tại [nodejs.org](https://nodejs.org) rồi cài như phần mềm bình thường.
+- Hoặc trên Windows, chạy `winget install OpenJS.NodeJS.LTS`.
+
+Cài xong thì **đóng terminal và mở lại**, gõ `node -v` để kiểm tra. Lệnh `npm` có sẵn khi cài Node.js.
+
+**Bước 2. Cài Google Chrome** (bỏ qua nếu đã có): tải tại [google.com/chrome](https://www.google.com/chrome/).
+
+**Bước 3. Tải code**
 
 ```bash
 git clone https://github.com/quocnguyen2/quoc-nguyen-vib-uiux-figma-mcp-test.git
 cd quoc-nguyen-vib-uiux-figma-mcp-test
-npm ci
+```
+
+Không có Git thì bấm **Code > Download ZIP** trên trang repo, giải nén, rồi mở terminal trong thư mục vừa giải nén.
+
+**Bước 4. Cài thư viện** (chỉ cần làm lần đầu)
+
+```bash
+npm install
+```
+
+**Bước 5. Chạy test**
+
+```bash
 npm test
 ```
 
 Mất khoảng 2 phút. Vài cửa sổ Chrome sẽ tự mở rồi tự đóng. Để yên chuột trong lúc chạy, vì con trỏ nằm trên cửa sổ Chrome có thể làm sai kết quả.
 
-**Lấy báo cáo**
+**Bước 6. Lấy báo cáo**
 
 | Báo cáo | Cách mở |
 |---|---|
