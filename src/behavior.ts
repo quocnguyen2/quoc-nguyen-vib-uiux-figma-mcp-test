@@ -44,21 +44,29 @@ async function lookOnHover(page: Page, id: string) {
 }
 
 async function colorOnTap(page: Page, id: string): Promise<Result> {
-  await openList(page, id);
-  const option = options(page, id).nth(2);
-  await option.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1000); // chờ trang cuộn xong, nếu không sẽ chạm lệch dòng
-  const before = await lookOf(option);
-  // Giữ lại cú click để danh sách không đóng: đo được màu của dòng vừa chạm mà form vẫn trống.
-  await page.evaluate(() => addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true, once: true }));
-  const box = (await option.boundingBox())!;
-  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(400);
-  const after = await lookOf(option);
-  if (after !== before) await option.evaluate((li) => { li.style.outline = '2px solid #e11d48'; li.style.outlineOffset = '-2px'; }); // khoanh đỏ cho ảnh dẫn chứng
-  if (after !== before) return [`Màu khi chạm: Figma giữ nguyên ${before} | Web đổi thành ${after}`];
-  // Màu không đổi chỉ có nghĩa khi trình duyệt thật sự đã đặt :hover lên dòng này.
-  return (await option.evaluate((li) => li.matches(':hover'))) ? [] : { skip: 'Trình duyệt không giả lập được thao tác chạm ở danh sách này, cần kiểm tra trên điện thoại thật' };
+  // Con trỏ chuột thật của máy nằm trên cửa sổ Chrome có thể chen vào và làm mất trạng thái của dòng vừa chạm, nên thử lại.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await openList(page, id);
+    const option = options(page, id).nth(2);
+    await option.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000); // chờ trang cuộn xong, nếu không sẽ chạm lệch dòng
+    const before = await lookOf(option);
+    // Giữ lại cú click để danh sách không đóng: đo được màu của dòng vừa chạm mà form vẫn trống.
+    await page.evaluate(() => addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true, once: true }));
+    const box = (await option.boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(400);
+    const after = await lookOf(option);
+    if (after !== before) {
+      await option.evaluate((li) => { li.style.outline = '2px solid #e11d48'; li.style.outlineOffset = '-2px'; }); // khoanh đỏ cho ảnh dẫn chứng
+      return [`Màu khi chạm: Figma giữ nguyên ${before} | Web đổi thành ${after}`];
+    }
+    // Màu không đổi chỉ có nghĩa khi trình duyệt vẫn đang đặt :hover lên dòng này.
+    if (await option.evaluate((li) => li.matches(':hover'))) return [];
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+  }
+  return { skip: 'Trình duyệt không giả lập được thao tác chạm ở danh sách này, cần kiểm tra trên điện thoại thật' };
 }
 
 /** Các case chạy lần lượt trên cùng một trang, nên thứ tự ở đây có ý nghĩa: case sau dùng trạng thái của case trước. */

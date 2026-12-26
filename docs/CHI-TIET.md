@@ -112,5 +112,5 @@ Cần một ứng dụng hỗ trợ MCP và tài khoản Figma có quyền xem f
 - Thẻ gợi ý ở trang kết quả đổi ngẫu nhiên mỗi lần tải, nên số điểm khác nhau có thể chênh vài điểm giữa các lần chạy.
 - Họ tên mẫu trong Figma ("111A Pastuer") bị web báo sai định dạng, nên test điền "Nguyen Van A" và không so nội dung ô này. Tên chi nhánh cũng không so vì là dữ liệu thay đổi.
 - Figma có vài chỗ không thống nhất giữa desktop và mobile. Các lỗi này có ghi chú trong báo cáo.
-- Test chạm vào danh sách "Số tiền cần vay" trên mobile được bỏ qua vì Chrome giả lập không kích hoạt hover ở đó. Cần thử trên điện thoại thật.
+- Con trỏ chuột thật nằm trên cửa sổ Chrome có thể ảnh hưởng tới các test rê chuột và chạm. Test chạm tự thử lại tối đa 3 lần, nếu vẫn bị chen vào thì là Skipped.
 - Test thao tác khi FAIL chỉ có ảnh web, vì yêu cầu nằm trong ghi chú của Figma chứ không có hình.
