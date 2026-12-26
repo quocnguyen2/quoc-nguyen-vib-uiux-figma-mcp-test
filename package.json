@@ -1,0 +1,30 @@
+{
+  "name": "quocnguyenvibtest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "playwright test --grep @UI",
+    "test:ux": "playwright test --grep @UX",
+    "test:validation": "playwright test --grep @Validation",
+    "test:workflow": "playwright test --grep @Workflow",
+    "test:form": "playwright test --project=1-form-dang-ky",
+    "test:otp": "playwright test --project=2-otp",
+    "test:popup": "playwright test --project=5-popup",
+    "test:success": "playwright test --project=3-ket-qua-thanh-cong",
+    "test:reject": "playwright test --project=4-khong-du-dieu-kien"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  }
+}

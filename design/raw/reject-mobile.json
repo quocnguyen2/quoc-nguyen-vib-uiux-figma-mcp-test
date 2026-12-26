@@ -1,0 +1,511 @@
+{
+ "id": "1:2396",
+ "name": "Result",
+ "w": 375,
+ "h": 712,
+ "nodes": [
+  {
+   "id": "1:2396",
+   "t": "FRAME",
+   "n": "Result",
+   "b": [
+    0,
+    0,
+    375,
+    712
+   ],
+   "f": "rgba(250,250,250,1)"
+  },
+  {
+   "id": "1:2398",
+   "t": "INSTANCE",
+   "n": "Header / Mobile & Tablet 2025",
+   "b": [
+    0,
+    0,
+    375,
+    60
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2398;6294:2016",
+   "t": "INSTANCE",
+   "n": "elements.effect",
+   "b": [
+    0,
+    0,
+    375,
+    60
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": "mixed"
+  },
+  {
+   "id": "I1:2398;6308:2783",
+   "t": "INSTANCE",
+   "n": "icon/ menu",
+   "b": [
+    20,
+    15,
+    30,
+    30
+   ],
+   "f": null
+  },
+  {
+   "id": "I1:2398;6308:2783;6308:2417",
+   "t": "FRAME",
+   "n": "Frame 482717",
+   "b": [
+    -11,
+    40.5,
+    92,
+    27
+   ],
+   "f": "rgba(0,0,0,1)",
+   "r": 5
+  },
+  {
+   "id": "I1:2398;6308:2783;6308:2419",
+   "t": "TEXT",
+   "n": "Label",
+   "b": [
+    -1,
+    45.5,
+    72,
+    17
+   ],
+   "text": "Đăng nhập",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     14,
+     "120%",
+     "rgba(255,255,255,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2410",
+   "t": "FRAME",
+   "n": "Main Container",
+   "b": [
+    0,
+    60,
+    375,
+    1912
+   ],
+   "f": "rgba(250,250,250,1)"
+  },
+  {
+   "id": "1:2411",
+   "t": "FRAME",
+   "n": "Thank You Section",
+   "b": [
+    0,
+    100,
+    375,
+    411
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "1:2413",
+   "t": "INSTANCE",
+   "n": "Status",
+   "b": [
+    20,
+    130,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "1:2414",
+   "t": "TEXT",
+   "n": "Error Message",
+   "b": [
+    20,
+    200,
+    335,
+    29
+   ],
+   "text": "Đăng ký không thành công!",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     24,
+     "120%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2416",
+   "t": "TEXT",
+   "n": "Error Detail",
+   "b": [
+    20,
+    249,
+    335,
+    52
+   ],
+   "text": "Rất tiếc, thông tin bạn cung cấp không thỏa điều kiện để vay thế chấp bất động sản.",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2417",
+   "t": "TEXT",
+   "n": "Error Suggestion",
+   "b": [
+    20,
+    311,
+    335,
+    78
+   ],
+   "text": "Bạn có thể đăng ký thẻ tín dụng hoặc vay tiêu dùng tín chấp (không cần tài sản thế chấp).",
+   "s": [
+    [
+     "Bạn có thể đăng ký ",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ],
+    [
+     "thẻ tín dụng",
+     "Inter",
+     "Semi Bold",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ],
+    [
+     " hoặc ",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ],
+    [
+     "vay tiêu dùng tín chấp",
+     "Inter",
+     "Semi Bold",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ],
+    [
+     " (không cần tài sản thế chấp).",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2418",
+   "t": "LINE",
+   "n": "Line 31",
+   "b": [
+    20,
+    409,
+    335,
+    0
+   ],
+   "f": null,
+   "st": "rgba(228,228,228,1)",
+   "sw": 1
+  },
+  {
+   "id": "1:2419",
+   "t": "TEXT",
+   "n": "Support Information",
+   "b": [
+    20,
+    429,
+    335,
+    52
+   ],
+   "text": "Nếu cần hỗ trợ, vui lòng liên hệ VIB 19002200 (1.000đ/phút)",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2421",
+   "t": "TEXT",
+   "n": "Suggestion Title",
+   "b": [
+    20,
+    551,
+    335,
+    24
+   ],
+   "text": "Gợi ý cho bạn",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     20,
+     "120%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2424",
+   "t": "RECTANGLE",
+   "n": "Vay-mua-xe_M 2",
+   "b": [
+    19.6,
+    545.1,
+    350.4,
+    361.8
+   ],
+   "f": "IMAGE"
+  },
+  {
+   "id": "1:2425",
+   "t": "FRAME",
+   "n": "Suggestion text container",
+   "b": [
+    20,
+    895,
+    335,
+    120
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "1:2427",
+   "t": "TEXT",
+   "n": "Suggestion offer",
+   "b": [
+    40,
+    925,
+    295,
+    24
+   ],
+   "text": "Lãi suất ưu đãi từ 7,9%/năm",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     20,
+     "120%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2428",
+   "t": "TEXT",
+   "n": "Suggestion detail",
+   "b": [
+    40,
+    959,
+    295,
+    26
+   ],
+   "text": "Khi vay mua xe tại VIB",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2431",
+   "t": "RECTANGLE",
+   "n": "Vay-mua-xe_M 2",
+   "b": [
+    19.6,
+    985.1,
+    350.4,
+    361.8
+   ],
+   "f": "IMAGE"
+  },
+  {
+   "id": "1:2432",
+   "t": "FRAME",
+   "n": "Suggestion text container",
+   "b": [
+    20,
+    1335,
+    335,
+    120
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "1:2434",
+   "t": "TEXT",
+   "n": "Suggestion offer",
+   "b": [
+    40,
+    1365,
+    295,
+    24
+   ],
+   "text": "Sở hữu ngôi nhà mơ ước",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     20,
+     "120%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2435",
+   "t": "TEXT",
+   "n": "Suggestion detail",
+   "b": [
+    40,
+    1399,
+    295,
+    26
+   ],
+   "text": "Khi vay mua xe tại VIB",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2438",
+   "t": "RECTANGLE",
+   "n": "Vay-mua-xe_M 2",
+   "b": [
+    19.6,
+    1425.1,
+    350.4,
+    361.8
+   ],
+   "f": "IMAGE"
+  },
+  {
+   "id": "1:2439",
+   "t": "FRAME",
+   "n": "Suggestion text container",
+   "b": [
+    20,
+    1775,
+    335,
+    120
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "1:2441",
+   "t": "TEXT",
+   "n": "Suggestion offer",
+   "b": [
+    40,
+    1805,
+    295,
+    24
+   ],
+   "text": "Lãi suất ưu đãi từ 7,9%/năm",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     20,
+     "120%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2442",
+   "t": "TEXT",
+   "n": "Suggestion detail",
+   "b": [
+    40,
+    1839,
+    295,
+    26
+   ],
+   "text": "Phê duyệt siêu tốc khi vay kinh doanh",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "160%",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "1:2444",
+   "t": "TEXT",
+   "n": "Copyright notice",
+   "b": [
+    20,
+    1915,
+    335,
+    17
+   ],
+   "text": "Bản quyền © Ngân Hàng Quốc Tế Việt Nam (VIB)",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     14,
+     "120%",
+     "rgba(170,170,170,1)"
+    ]
+   ]
+  }
+ ]
+}

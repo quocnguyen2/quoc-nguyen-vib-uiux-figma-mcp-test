@@ -1,0 +1,101 @@
+{
+ "id": "popup-desktop",
+ "w": 1440,
+ "h": 924,
+ "source": "Đo từ ảnh chụp trình xem Figma ở tỉ lệ 100%, độ nét gấp 3",
+ "nodes": [
+  {
+   "id": "popup-desktop",
+   "t": "FRAME",
+   "n": "screen",
+   "b": [
+    0,
+    0,
+    1440,
+    924
+   ],
+   "f": "rgba(64,64,64,1)"
+  },
+  {
+   "id": "popup-desktop:dialog",
+   "t": "FRAME",
+   "n": "dialog",
+   "b": [
+    430,
+    337,
+    580,
+    250
+   ],
+   "f": "rgba(255,255,255,1)",
+   "r": 5
+  },
+  {
+   "id": "popup-desktop:close",
+   "t": "FRAME",
+   "n": "close",
+   "b": [
+    980.5,
+    353.3,
+    14,
+    14
+   ],
+   "f": null
+  },
+  {
+   "id": "popup-desktop:icon",
+   "t": "FRAME",
+   "n": "icon",
+   "b": [
+    460,
+    387,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "popup-desktop:title",
+   "t": "TEXT",
+   "n": "title",
+   "b": [
+    460,
+    459,
+    271.1,
+    24.2
+   ],
+   "text": "Tiêu đề cảnh báo/thông báo",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     20,
+     "AUTO",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "popup-desktop:body",
+   "t": "TEXT",
+   "n": "body",
+   "b": [
+    459.4,
+    499.7,
+    306.3,
+    26
+   ],
+   "text": "Đây là nội dung của thông báo/cảnh báo",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  }
+ ]
+}

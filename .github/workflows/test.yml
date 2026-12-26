@@ -1,0 +1,39 @@
+name: Test UI/UX
+
+# Chỉ chạy khi bấm tay, để không tải web thật của VIB mỗi lần push.
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Web chặn trình duyệt chạy ẩn nên cần Chrome có cửa sổ. Máy Linux không có màn hình, phải tạo màn hình ảo.
+      - name: Chạy test (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1200x24" npm test
+      - name: Chạy test (Windows)
+        if: runner.os == 'Windows'
+        run: npm test
+      - name: Lưu báo cáo
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bao-cao-${{ matrix.os }}
+          path: |
+            reports/
+            playwright-report/
+            captures/

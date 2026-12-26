@@ -1,0 +1,291 @@
+{
+ "id": "otp-mobile",
+ "w": 375,
+ "h": 712,
+ "source": "Đo từ ảnh chụp trình xem Figma ở tỉ lệ 100%, độ nét gấp 3",
+ "nodes": [
+  {
+   "id": "otp-mobile",
+   "t": "FRAME",
+   "n": "screen",
+   "b": [
+    0,
+    0,
+    375,
+    712
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "otp-mobile:dialog",
+   "t": "FRAME",
+   "n": "dialog",
+   "b": [
+    0,
+    0,
+    375,
+    712
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "otp-mobile:close",
+   "t": "FRAME",
+   "n": "close",
+   "b": [
+    345.7,
+    16.5,
+    14,
+    14
+   ],
+   "f": null
+  },
+  {
+   "id": "otp-mobile:logo",
+   "t": "FRAME",
+   "n": "logo",
+   "b": [
+    20,
+    30,
+    42,
+    36
+   ],
+   "f": null
+  },
+  {
+   "id": "otp-mobile:title",
+   "t": "TEXT",
+   "n": "title",
+   "b": [
+    20,
+    82,
+    158.2,
+    29
+   ],
+   "text": "Nhập mã OTP",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     24,
+     "AUTO",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "otp-mobile:desc",
+   "t": "TEXT",
+   "n": "desc",
+   "b": [
+    19.6,
+    132,
+    247.1,
+    52
+   ],
+   "text": "Mã OTP đã được gửi đến số điện thoại 098xxxx859",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "otp-mobile:digit-1",
+   "t": "FRAME",
+   "n": "digit-1",
+   "b": [
+    20,
+    203,
+    50,
+    50
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": 1,
+   "r": 10
+  },
+  {
+   "id": "otp-mobile:digit-2",
+   "t": "FRAME",
+   "n": "digit-2",
+   "b": [
+    77,
+    203,
+    50,
+    50
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": 1,
+   "r": 10
+  },
+  {
+   "id": "otp-mobile:digit-3",
+   "t": "FRAME",
+   "n": "digit-3",
+   "b": [
+    134,
+    203,
+    50,
+    50
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": 1,
+   "r": 10
+  },
+  {
+   "id": "otp-mobile:digit-4",
+   "t": "FRAME",
+   "n": "digit-4",
+   "b": [
+    191,
+    203,
+    50,
+    50
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": 1,
+   "r": 10
+  },
+  {
+   "id": "otp-mobile:digit-5",
+   "t": "FRAME",
+   "n": "digit-5",
+   "b": [
+    248,
+    203,
+    50,
+    50
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": 1,
+   "r": 10
+  },
+  {
+   "id": "otp-mobile:digit-6",
+   "t": "FRAME",
+   "n": "digit-6",
+   "b": [
+    305,
+    203,
+    50,
+    50
+   ],
+   "f": "rgba(255,255,255,1)",
+   "st": "rgba(228,228,228,1)",
+   "sw": 1,
+   "r": 10
+  },
+  {
+   "id": "otp-mobile:digit-text",
+   "t": "TEXT",
+   "n": "digit-text",
+   "b": [
+    40,
+    214.6,
+    10.2,
+    26
+   ],
+   "text": "3",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "otp-mobile:timer",
+   "t": "TEXT",
+   "n": "timer",
+   "b": [
+    19.6,
+    272.7,
+    168.7,
+    26
+   ],
+   "text": "Mã OTP hiệu lực trong",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "otp-mobile:timer-bold",
+   "t": "TEXT",
+   "n": "timer-bold",
+   "b": [
+    194,
+    272.7,
+    64.1,
+    26
+   ],
+   "text": "180 giây",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "otp-mobile:submit",
+   "t": "FRAME",
+   "n": "submit",
+   "b": [
+    225,
+    319,
+    130,
+    52
+   ],
+   "f": "rgba(253,184,20,1)",
+   "r": 5
+  },
+  {
+   "id": "otp-mobile:submit-text",
+   "t": "TEXT",
+   "n": "submit-text",
+   "b": [
+    255,
+    331.7,
+    68.3,
+    26
+   ],
+   "text": "Xác thực",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  }
+ ]
+}

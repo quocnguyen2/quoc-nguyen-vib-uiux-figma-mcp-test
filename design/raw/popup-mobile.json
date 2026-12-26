@@ -1,0 +1,100 @@
+{
+ "id": "popup-mobile",
+ "w": 375,
+ "h": 712,
+ "source": "Đo từ ảnh chụp trình xem Figma ở tỉ lệ 100%, độ nét gấp 3",
+ "nodes": [
+  {
+   "id": "popup-mobile",
+   "t": "FRAME",
+   "n": "screen",
+   "b": [
+    0,
+    0,
+    375,
+    712
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "popup-mobile:dialog",
+   "t": "FRAME",
+   "n": "dialog",
+   "b": [
+    0,
+    0,
+    375,
+    712
+   ],
+   "f": "rgba(255,255,255,1)"
+  },
+  {
+   "id": "popup-mobile:close",
+   "t": "FRAME",
+   "n": "close",
+   "b": [
+    345.5,
+    16.3,
+    14,
+    14
+   ],
+   "f": null
+  },
+  {
+   "id": "popup-mobile:icon",
+   "t": "FRAME",
+   "n": "icon",
+   "b": [
+    20,
+    50,
+    50,
+    50
+   ],
+   "f": null
+  },
+  {
+   "id": "popup-mobile:title",
+   "t": "TEXT",
+   "n": "title",
+   "b": [
+    20,
+    122,
+    174.5,
+    24.2
+   ],
+   "text": "Tiêu đề thông báo",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Semi Bold",
+     20,
+     "AUTO",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  },
+  {
+   "id": "popup-mobile:body",
+   "t": "TEXT",
+   "n": "body",
+   "b": [
+    19.4,
+    162.7,
+    325.5,
+    26
+   ],
+   "text": "Đây là nội dung của thông báo bình thường",
+   "s": [
+    [
+     "",
+     "Inter",
+     "Regular",
+     16,
+     "26px",
+     "rgba(0,0,0,1)"
+    ]
+   ]
+  }
+ ]
+}

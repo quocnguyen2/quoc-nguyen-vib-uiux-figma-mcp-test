@@ -1,0 +1,21 @@
+# Tự sinh khi cài và chạy
+node_modules/
+/captures/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+# reports/bao-cao.html được commit để xem kết quả mà không cần chạy
+
+# Thông tin riêng
+.env
+.env.*
+/.claude/
+
+# Máy và editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
