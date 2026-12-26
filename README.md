@@ -7,9 +7,12 @@ Tool automation dùng Playwright để so form vay mua nhà trên web VIB với 
 | | |
 |---|---|
 | Đề bài | Viết tool automation ứng dụng Figma MCP Server test UI/UX form vay mua nhà |
-| Figma | [Website form sample](https://www.figma.com/design/51trsuIqCxmapgxQO9hOCw/Website-form-sample--Copy-?node-id=1-34) |
+| Figma (đề bài) | [Website form sample](https://www.figma.com/design/twt9ok0o7tM96gtyIOdnSF/Website-form-sample?node-id=0-1) |
+| Figma (bản sao dùng để lấy số liệu) | [Website form sample (Copy)](https://www.figma.com/design/51trsuIqCxmapgxQO9hOCw/Website-form-sample--Copy-?node-id=1-34) |
 | Web | https://www.vib.com.vn/vn/vay-mua-nha/dang-ky |
 | Bài nộp | Link git code và hướng dẫn chạy |
+
+Số liệu thiết kế trong `design/` được lấy từ bản sao, tạo bằng cách nhân bản file Figma của đề bài.
 
 ## Xem báo cáo ngay, không cần chạy
 
