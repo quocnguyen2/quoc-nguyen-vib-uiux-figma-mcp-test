@@ -25,7 +25,7 @@ Cả hai cách đều không cần tài khoản Figma, access token hay MCP. S�
 
 ## Cách 1: Chạy trên máy
 
-Cần máy có màn hình desktop và vào được vib.com.vn. Web chặn trình duyệt chạy ẩn, nên test mở cửa sổ Chrome thật.
+Cần máy có màn hình desktop và vào được vib.com.vn. Test chỉ chạy được ở chế độ headed, xem [lý do](#vì-sao-phải-chạy-headed).
 
 **Bước 1. Cài Node.js** (bỏ qua nếu đã có)
 
@@ -110,6 +110,19 @@ Chạy riêng một màn hình: `npm run test:form`, `test:otp`, `test:success`,
 2. Khi chạy test, Playwright mở web thật, đo đúng các thành phần đó rồi so với `design/`.
 
 Riêng OTP và popup được đo từ ảnh chụp bản vẽ trên web Figma, vì gói Figma miễn phí đã hết lượt gọi MCP. File `.mcp.json` chỉ dùng khi cần lấy lại số liệu.
+
+## Vì sao phải chạy headed
+
+Test **không chạy được ở chế độ headless**, vì web VIB chặn trình duyệt headless ngay từ lúc mở trang. Kết quả thử cùng một máy, cùng một bản Chrome, ngày 26/12/2026:
+
+| Chế độ | Web trả về | Form |
+|---|---|---|
+| Headless (chạy ẩn) | `403 Forbidden` | Không hiện, không có gì để đo |
+| Headed (có cửa sổ) | `200 OK` | Hiện đầy đủ |
+
+Chrome headless tự khai tên là `HeadlessChrome` khi gửi request, nhiều khả năng web dựa vào đó để chặn. Bộ test không giả tên trình duyệt để vượt qua, vì đó là lớp bảo vệ của ngân hàng. Thay vào đó, test mở Chrome thật có cửa sổ như người dùng bình thường.
+
+Vì vậy đừng đổi `headless: false` trong `playwright.config.ts`. Trên GitHub Actions, test cũng chạy headed, trên máy Windows có sẵn màn hình.
 
 ## An toàn
 
