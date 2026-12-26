@@ -58,18 +58,151 @@ Trên web thật, bấm Gửi là tạo hồ sơ và phải giải reCAPTCHA. V�
 
 Khoảng cách dọc tính từ phần tử ngay phía trên, nên một chỗ lệch không làm mọi thứ bên dưới FAIL theo.
 
-## Cách hoạt động
+## Luồng hoạt động
 
 ```mermaid
-flowchart LR
-  F[Figma] -->|Figma MCP, làm một lần| D[design/]
-  W[vib.com.vn] -->|0-do-tren-web| C[captures/]
-  D --> T[file spec của từng màn hình]
-  C --> T
-  T --> R[reports/ và báo cáo HTML]
+flowchart TD
+  subgraph A[Chuẩn bị, chỉ làm một lần]
+    F[File Figma] -->|MCP: use_figma, get_screenshot| D[(design/raw và design/images)]
+  end
+  subgraph B[Mỗi lần chạy npm test]
+    W[Web thật vib.com.vn] -->|0-do-tren-web.setup.ts: mở Chrome, thao tác, đo, chụp| C[(captures/)]
+    D -->|expected| T[1-ui, 2-ux, 3-validation, 4-workflow]
+    C -->|actual| T
+    T --> R[reports/bao-cao.html và playwright-report/]
+  end
 ```
 
-- `design/raw/*.json`: vị trí, kích thước, chữ, font, màu của từng node, lấy bằng công cụ `use_figma` của Figma MCP. Riêng `otp-*` và `popup-*` được đo trên ảnh chụp bản vẽ mở bằng trình xem Figma trên web, vì gói Starter đã hết lượt gọi MCP.
+1. **Lấy thiết kế:** đọc bản vẽ qua Figma MCP, lưu thành file trong `design/`. Đây là expected result.
+2. **Đo web:** file `0-do-tren-web.setup.ts` của từng màn hình mở Chrome, đưa trang về đúng trạng thái (trống, báo lỗi, điền đủ...), đo từng phần tử rồi lưu vào `captures/`. Đây là actual result.
+3. **So sánh:** các file spec đọc hai bộ số liệu đó, không mở lại trang. Vì vậy bước này chạy nhanh và mọi test cùng dựa trên một lần đo.
+4. **Báo cáo:** chỗ nào lệch thì cắt ảnh Figma và ảnh web cùng vùng, ghép cạnh nhau rồi đưa vào báo cáo.
+
+Lúc chạy test không có lần gọi nào tới Figma. Nhờ vậy người chạy không cần token, kết quả không phụ thuộc giới hạn lượt gọi của Figma, và thiết kế không đổi giữa hai lần chạy.
+
+## Gọi Figma qua cổng MCP
+
+MCP (Model Context Protocol) là chuẩn để một ứng dụng AI gọi công cụ của bên ngoài. Figma mở sẵn một máy chủ MCP, khai báo trong `.mcp.json`:
+
+```json
+{ "mcpServers": { "figma": { "type": "http", "url": "https://mcp.figma.com/mcp" } } }
+```
+
+Bộ test này không tự gọi MCP bằng code. Các lệnh gọi do một ứng dụng có hỗ trợ MCP thực hiện, sau khi đăng nhập tài khoản Figma trên trình duyệt (OAuth), nên không có token nào trong repo.
+
+```mermaid
+sequenceDiagram
+  participant U as Ứng dụng hỗ trợ MCP
+  participant M as mcp.figma.com
+  participant F as File Figma
+  U->>M: Đăng nhập OAuth
+  U->>M: create_session(fileKey)
+  M-->>U: sessionId
+  U->>M: get_metadata(nodeId trang Workplace)
+  M-->>U: Cây node: id, tên, vị trí các màn hình
+  U->>M: use_figma(script chỉ đọc)
+  M->>F: Chạy script bằng Figma Plugin API
+  F-->>U: JSON số liệu, lưu vào design/raw/
+  U->>M: get_screenshot(nodeId từng màn hình)
+  M-->>U: Link ảnh PNG, tải về design/images/
+```
+
+| Công cụ | Tham số chính | Dùng để |
+|---|---|---|
+| `create_session` | `fileKey` | Mở phiên làm việc với file |
+| `get_metadata` | `nodeId: 1:34` | Tìm id của từng màn hình và đọc ghi chú trong bản vẽ |
+| `use_figma` | `code` là [design/xuat-tu-figma.js](../design/xuat-tu-figma.js) | Lấy số liệu của mọi node đang hiện |
+| `get_screenshot` | `nodeId`, `maxDimension: 2000` | Lấy ảnh để làm ảnh đối chứng |
+
+`fileKey` là đoạn mã trong link Figma. Số liệu được lấy từ bản sao (`51trsuIqCxmapgxQO9hOCw`), vì khi gọi MCP vào file của đề bài, Figma báo tài khoản không có quyền truy cập.
+
+Script đi qua cây node của từng màn hình và ghi lại những thuộc tính sau. Tọa độ được trừ đi góc trên bên trái của màn hình, để so trực tiếp với tọa độ trên trang web.
+
+| Trong JSON | Ý nghĩa | Lấy từ Figma |
+|---|---|---|
+| `b` | `[x, y, rộng, cao]` | `absoluteBoundingBox` |
+| `text` | Nội dung chữ | `characters` |
+| `s` | Từng đoạn chữ: font, kiểu, cỡ, chiều cao dòng, màu | `getStyledTextSegments` |
+| `f` | Màu nền | `fills` |
+| `st`, `sw` | Màu và độ dày viền | `strokes`, `strokeWeight` |
+| `r` | Bo góc | `cornerRadius` |
+
+Màn hình nào ứng với node nào:
+
+| File trong `design/raw/` | Desktop | Mobile |
+|---|---|---|
+| `form-empty` | `1:1944` | `1:2187` |
+| `form-error` | `1:1978` | `1:2296` |
+| `form-filled` | `1:2024` | `1:2239` |
+| `finish` | `1:2104` | `1:2349` |
+| `reject` | `1:2145` | `1:2396` |
+| `otp`, `popup` | đo từ ảnh chụp | đo từ ảnh chụp |
+
+**Riêng OTP và popup không lấy qua MCP**, vì gói Starter đã hết lượt gọi. Số liệu được đo trên ảnh chụp bản vẽ, mở bằng trình xem Figma trên web ở tỉ lệ 100%, rồi lưu theo cùng cấu trúc JSON.
+
+## Expected result lấy từ đâu
+
+Có ba nguồn:
+
+| Nguồn | Dùng cho | Ví dụ |
+|---|---|---|
+| Số liệu trong `design/raw/` | Giao diện và nội dung chữ | Tiêu đề form cỡ 28px, chữ "Lãi suất 5.9%, trả gốc từ 0.1%", câu báo lỗi của từng ô |
+| Ghi chú trong bản vẽ Figma | Một số test UX và Workflow | "Trên mobile/Tablet sẽ bỏ tất cả hiệu ứng hover", "Sau khi chọn Tỉnh/TP sinh sống: Sẽ enable field Chi nhánh tư vấn", "Không đủ đk vay (dưới 300tr hoặc không có tài sản thế chấp)" |
+| Quy ước chung của form, Figma không ghi | Các thao tác còn lại | Ô OTP chỉ nhận số, sai OTP thì báo lỗi, bấm X thì đóng, trang không cuộn ngang |
+
+Với nguồn thứ nhất, file test không chứa số liệu thiết kế. Mỗi phần tử được khai báo trong `src/catalog/`, gồm chỗ tìm trên web, chỗ tìm trong Figma và những mục cần so:
+
+```ts
+{
+  key: 'digit-text',
+  name: 'Số trong ô OTP',
+  css: '.modal.otp .digit >> nth=0',      // tìm trên web
+  design: measureNamed('digit-text'),     // tìm trong design/raw/otp-<thiết bị>.json
+  checks: ['font', 'color'],              // chỉ so font và màu
+}
+```
+
+`design` tìm node theo nội dung chữ, tên hoặc loại node, rồi `src/figma.ts` đổi sang cùng đơn vị với web: `Semi Bold` thành `600`, line-height `160%` của cỡ 16 thành `25.6px`, `rgba(...)` thành `rgb(...)`. Không tìm thấy node thì test báo lỗi, không bỏ qua.
+
+Hai giá trị được ghi cố định trong `src/catalog/form.ts` vì bản xuất không thể hiện trực tiếp: màu nút "Gửi" (`#FDB814`, nút có hai lớp màu chồng nhau mà script chỉ giữ một lớp) và chiều cao ô nhập (50px, Figma chỉ có đường kẻ ở đáy ô).
+
+**Ví dụ một phép so:**
+
+| Bước | Dòng lãi suất dưới tiêu đề, desktop |
+|---|---|
+| Expected, từ `form-empty-desktop.json`, node `1:1955` | "Lãi suất 5.9%, trả gốc từ 0.1%" |
+| Actual, từ `captures/form-empty-desktop.json`, selector `#banner-form p` | "Lãi suất 9.5%, trả gốc từ 0.1%" |
+| Kết quả của mục `text` | FAIL: nội dung chữ khác |
+
+Dữ liệu dùng để điền form cũng lấy từ màn hình "điền đủ" trong Figma, trừ họ tên (xem [Giới hạn](#giới-hạn)).
+
+## Test chạy dựa trên config nào
+
+| File | Quy định |
+|---|---|
+| `playwright.config.ts` | Trình duyệt, thứ tự chạy, số luồng, báo cáo |
+| `src/site.ts` | URL của từng trang, kích thước màn hình, những gì được phép gửi đi |
+| `src/catalog/*.ts` | Phần tử cần kiểm tra, selector, mục cần so |
+| `src/compare.ts` | Sai số cho phép |
+| `package.json` | Các lệnh `npm run ...` |
+
+Các thiết lập chính:
+
+| Thiết lập | Giá trị | Lý do |
+|---|---|---|
+| `channel`, `headless` | `chrome`, `false` | Web trả 403 cho trình duyệt headless |
+| Kích thước màn hình | 1440 x 1154 và 375 x 694 | Bằng khung Desktop và Mobile trong Figma |
+| `projects` | Mỗi màn hình có hai project: `<tên>:setup` để đo và `<tên>` để so | Đo xong mới so, nhờ `dependencies` |
+| `workers` | `1` | Chạy đúng số thứ tự thư mục. Trong bước đo, desktop và mobile vẫn chạy song song |
+| `retries` | Bước đo thử lại tối đa 2 lần, test so sánh không thử lại | Trang có thể tải chậm, còn phép so thì lần nào cũng ra cùng kết quả |
+| `timeout` | 120 giây cho bước đo | Đủ cho trang tải chậm |
+| `serviceWorkers` | `block` | Để chặn được mọi request gửi dữ liệu |
+
+Không có biến môi trường hay file `.env` nào cần tạo.
+
+## Vai trò của từng file
+
+- `design/raw/*.json`, `design/images/*.png`: số liệu và ảnh thiết kế.
 - `src/catalog/`: danh sách phần tử cần kiểm tra. Mỗi phần tử có selector trên web, cách tìm trong Figma và các mục cần so.
 - `src/checks.ts`: các kiểm tra dùng chung cho file spec.
 - `src/behavior.ts`, `src/form-actions.ts`: các thao tác trên form và kết quả mong đợi.
@@ -95,7 +228,13 @@ Mỗi màn hình chỉ được mở và đo một lần cho mỗi thiết bị,
 
 ### Cập nhật design
 
-Cần một ứng dụng hỗ trợ MCP và tài khoản Figma có quyền xem file. `.mcp.json` đã khai báo server, đăng nhập Figma trong ứng dụng đó, rồi xuất lại node vào `design/raw/` theo đúng cấu trúc hiện có.
+Khi thiết kế thay đổi, làm lại bước lấy số liệu:
+
+1. Mở project bằng một ứng dụng hỗ trợ MCP. `.mcp.json` đã khai báo máy chủ Figma.
+2. Đăng nhập tài khoản Figma có quyền xem file.
+3. Chạy `design/xuat-tu-figma.js` bằng công cụ `use_figma`, lưu từng màn hình vào `design/raw/`.
+4. Lấy lại ảnh bằng `get_screenshot`, lưu vào `design/images/`.
+5. Chạy `npm test`. File test không cần sửa, trừ khi chữ hoặc tên node dùng để tìm trong `src/catalog/` đã đổi.
 
 ## An toàn
 
