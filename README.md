@@ -67,7 +67,7 @@ Riêng OTP và popup được đo từ ảnh chụp bản vẽ trên web Figma, 
 
 ## Chạy trên GitHub Actions
 
-Vào tab **Actions**, chọn **Test UI/UX**, bấm **Run workflow**. Báo cáo nằm ở mục **Artifacts** của lần chạy. Lần chạy hiện màu đỏ khi web khác thiết kế.
+Vào tab **Actions**, chọn **Test UI/UX**, bấm **Run workflow**. Mất khoảng 3 phút. Báo cáo nằm ở mục **Artifacts** cuối trang của lần chạy ([các lần chạy](https://github.com/quocnguyen2/quoc-nguyen-vib-uiux-figma-mcp-test/actions/workflows/test.yml)). Lần chạy hiện màu đỏ khi web khác thiết kế.
 
 ## An toàn
 

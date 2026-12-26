@@ -95,7 +95,7 @@ Mỗi màn hình chỉ được mở và đo một lần cho mỗi thiết bị,
 
 ### Cập nhật design
 
-Cần Claude Code và tài khoản Figma có quyền xem file. `.mcp.json` đã khai báo server, gõ `/mcp` để đăng nhập, rồi xuất lại node vào `design/raw/` theo đúng cấu trúc hiện có.
+Cần một ứng dụng hỗ trợ MCP và tài khoản Figma có quyền xem file. `.mcp.json` đã khai báo server, đăng nhập Figma trong ứng dụng đó, rồi xuất lại node vào `design/raw/` theo đúng cấu trúc hiện có.
 
 ## An toàn
 
